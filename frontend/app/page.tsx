@@ -1,65 +1,359 @@
+import React from "react";
+import { CodeDemo } from "@/components/demo-components-animate-code";
+import { StarsBackgroundDemo } from "@/components/demo-components-backgrounds-stars";
+import { AI_TAGS, AVATARS, LOGOS, ROLES, SLOTS } from "@/lib/data";
+import {
+  GoldTitle,
+  GrayTitle,
+  SectionHeading,
+  SectionLabel,
+} from "@/components/reusables";
+import { Bot, Wallet } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
+import Link from "next/link";
+import PricingSection from "@/components/PricingSection";
 
-export default function Home() {
+interface MockUIProps {
+  rows?: number;
+}
+
+function MockUI({ rows = 3 }: MockUIProps) {
+  const widths = ["w-4/5", "w-3/5", "w-2/5", "w-4/5", "w-1/2"];
+  const colors = [
+    "bg-white/5",
+    "bg-white/5",
+    "bg-amber-400/15",
+    "bg-white/5",
+    "bg-white/5",
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="mt-5 rounded-md bg-surface-2 border border-hairline overflow-hidden">
+      <div className="h-9 bg-surface-3 border-b border-hairline flex items-center px-3.5 gap-1.5">
+        <span className="w-2 h-2 rounded-full bg-[#ff5f57]" />
+        <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
+        <span className="w-2 h-2 rounded-full bg-[#28c840]" />
+      </div>
+      <div className="p-4 flex flex-col gap-2">
+        {Array.from({ length: rows }).map((_, i) => (
+          <div
+            key={i}
+            className={`h-1.5 rounded-full ${widths[i]} ${colors[i]}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+interface BentoCardProps {
+  icon: React.ReactNode;
+  title: React.ReactNode;
+  desc: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+
+export function BentoCard({ icon, title, desc, children, className = "" }: BentoCardProps) {
+  return (
+    <div
+      className={`relative bg-surface-1 border border-hairline hover:border-hairline-strong rounded-lg p-9 h-full transition duration-300 overflow-hidden ${className}`}
+    >
+      <span className="w-11 h-11 rounded-md bg-surface-2 border border-hairline flex items-center justify-center text-xl mb-5">
+        {icon}
+      </span>
+
+      <h3 className="text-card-title text-ink mb-2">{title}</h3>
+
+      <p className="text-body-sm text-ink-subtle leading-relaxed">{desc}</p>
+
+      {children}
+    </div>
+  );
+}
+
+export default function LandingPage() {
+  return (
+    <div className="bg-canvas overflow-x-hidden">
+      {/* HERO */}
+      <section className="relative min-h-screen grid grid-cols-1 lg:grid-cols-5 px-4 sm:px-8 pt-28 sm:pt-32 pb-20 overflow-hidden bg-canvas">
+        <StarsBackgroundDemo />
+
+        {/* LEFT */}
+        <div className="relative z-10 col-span-full lg:col-span-3 flex flex-col items-center justify-center text-center">
+          <Badge variant="gold">Powered by AI — Now in Beta</Badge>
+
+          <h1 className="text-display-xl max-w-4xl mt-4">
+            <GrayTitle>Ace your next interview</GrayTitle>
+            <br />
+            <GoldTitle>with real experts</GoldTitle>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <p className="text-body-lg text-ink-subtle mt-6">
+            Book 1:1 mock interviews with senior engineers from top companies.
+            Get AI-powered feedback, role-specific questions, and the confidence
+            to land your dream job.
+          </p>
+
+          <div className="flex justify-center gap-2 sm:gap-4 mt-10">
+            <Link href="/onboarding">
+              <Button className="bg-brand hover:bg-brand-hover text-white rounded-md px-4 py-2 text-button">
+                Get started
+              </Button>
+            </Link>
+
+            <Link href="/explore">
+              <Button variant="secondary" className="rounded-md px-4 py-2 text-button border-hairline">
+                Browse Interviewers →
+              </Button>
+            </Link>
+          </div>
+
+          <div className="flex items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-16">
+            <div className="flex">
+              {AVATARS.map((av, i) => (
+                <div
+                  key={i}
+                  className={`w-8 h-8 rounded-full border-2 border-[#0a0a0b] overflow-hidden ${
+                    i > 0 ? "-ml-2" : ""
+                  }`}
+                >
+                  <Image
+                    src={av.src}
+                    alt="user avatar"
+                    width={32}
+                    height={32}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <p className="text-body-sm text-ink-subtle text-center sm:text-left">
+              <strong className="text-ink-muted font-medium">
+                2,400+ engineers
+              </strong>{" "}
+              cracked FAANG interviews via Intervue
+            </p>
+          </div>
+        </div>
+
+        {/* RIGHT */}
+        <div className="relative z-10 col-span-full lg:col-span-2 flex items-center justify-center lg:justify-start mt-12 lg:mt-0">
+          <CodeDemo duration={30000} writing />
+        </div>
+      </section>
+
+      {/* LOGOS */}
+      <section className="relative z-10 border-y border-hairline py-14">
+        <p className="text-eyebrow text-center text-ink-tertiary mb-8">
+          Interviewees landed roles at
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-24 px-6">
+          {LOGOS.map((l) => (
+            <Image
+              key={l.alt}
+              src={l.src}
+              alt={l.alt}
+              width={50}
+              height={50}
+              className="h-6 w-auto opacity-60 grayscale"
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section className="relative z-10 py-28 max-w-5xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <SectionLabel>Features</SectionLabel>
+          <SectionHeading
+            gray="Everything you need,"
+            gold="nothing you don't"
+          />
+        </div>
+
+        <div className="grid grid-cols-12 gap-4">
+          <div className="col-span-12 md:col-span-7">
+            <BentoCard
+              icon={<Bot size={20} className="text-amber-400" />}
+              title={<GrayTitle>AI Question Generator</GrayTitle>}
+              desc="Interviewers get a live AI co-pilot generating role-specific questions on demand — system design, behavioural, DSA — all tailored to the candidate's level."
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <div className="flex flex-wrap gap-2 mt-5">
+                {AI_TAGS.map((t) => (
+                  <Badge key={t.label} variant={t.active ? "gold" : "outline"}>
+                    {t.label}
+                  </Badge>
+                ))}
+              </div>
+            </BentoCard>
+          </div>
+
+          <div className="col-span-12 md:col-span-5">
+            <BentoCard
+              icon={<Wallet size={16} className="text-amber-400" />}
+              title={<GrayTitle>Credit System</GrayTitle>}
+              desc="Subscribe for monthly credits. Book sessions. Interviewers earn and withdraw any time."
             >
-              Learning
-            </a>{" "}
-            center.
+              <div className="mt-5 rounded-md bg-surface-2 border border-hairline p-5 flex justify-between items-end">
+                <div>
+                  <p className="text-caption text-ink-tertiary mb-1">Your balance</p>
+                  <p className="text-display-md text-brand leading-none">28</p>
+                  <p className="text-caption text-ink-tertiary mt-1">credits remaining</p>
+                </div>
+
+                <Badge variant="secondary">+10 this month</Badge>
+              </div>
+            </BentoCard>
+          </div>
+
+          <div className="col-span-12 md:col-span-4">
+            <BentoCard
+              icon="📹"
+              title="HD Video Calls"
+              desc="Powered by Stream. Screen sharing, recording, and instant playback links — all built in."
+            >
+              <MockUI rows={3} />
+            </BentoCard>
+          </div>
+
+          <div className="col-span-12 md:col-span-4">
+            <BentoCard
+              icon="💬"
+              title="Persistent Chat"
+              desc="Message your interviewer before and after the call. Share resources, prep notes, and follow-ups in one thread."
+            />
+          </div>
+
+          <div className="col-span-12 md:col-span-4">
+            <BentoCard
+              icon="🔒"
+              title="Security by Arcjet"
+              desc="Bot protection, rate limiting, and abuse prevention baked into every API route."
+            />
+          </div>
+
+          <div className="col-span-12 md:col-span-6">
+            <BentoCard
+              icon="📊"
+              title={<GrayTitle>AI Feedback Reports</GrayTitle>}
+              desc="Post-interview analysis by Gemini with actionable insights."
+            >
+              <MockUI rows={5} />
+            </BentoCard>
+          </div>
+
+          <div className="col-span-12 md:col-span-6">
+            <BentoCard
+              icon="🗓️"
+              title={<GoldTitle>Slot-based Scheduling</GoldTitle>}
+              desc="Interviewers set availability once. Interviewees pick from open slots and confirm with one click — no back-and-forth needed."
+            >
+              <div className="flex flex-wrap gap-2 mt-5">
+                {SLOTS.map((s) => (
+                  <span
+                    key={s.label}
+                    className={`text-xs px-3 py-1.5 rounded-lg border ${s.cls}`}
+                  >
+                    {s.label}
+                  </span>
+                ))}
+              </div>
+            </BentoCard>
+          </div>
+        </div>
+      </section>
+
+      {/* ROLES */}
+      <section className="relative z-10 pb-28 max-w-5xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <SectionLabel>Who it&apos;s for</SectionLabel>
+          <SectionHeading gray="Built for both sides" gold="of the table" />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {ROLES.map((role) => (
+            <div
+              key={role.label}
+              className="relative bg-surface-1 border border-hairline hover:border-hairline-strong rounded-lg p-12 h-full transition duration-300 overflow-hidden"
+            >
+              <div className="absolute bottom-0 right-0 w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.05)_0%,transparent_70%)] pointer-events-none" />
+
+              <span className="text-eyebrow inline-block text-brand border border-hairline bg-surface-2 rounded-pill px-3 py-1.5 mb-5">
+                {role.label}
+              </span>
+
+              <h3 className="text-headline text-ink mb-4">{role.title}</h3>
+
+              <p className="text-body-sm text-ink-subtle leading-relaxed mb-8">
+                {role.desc}
+              </p>
+
+              <ul className="space-y-3">
+                {role.perks.map((p) => (
+                  <li key={p} className="flex gap-3 text-body-sm text-ink-subtle">
+                    <span className="mt-0.5 min-w-4 h-4 rounded-full bg-surface-2 border border-hairline flex items-center justify-center text-caption text-brand">
+                      ✓
+                    </span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section className="relative z-10 pb-28 max-w-5xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <SectionLabel>Pricing</SectionLabel>
+          <SectionHeading
+            gray="Simple, transparent"
+            gold="credit-based plans"
+          />
+          <p className="text-body-sm text-ink-subtle mt-3">
+            Each credit = one session. Unused credits roll over.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <PricingSection />
+      </section>
+
+      {/* CTA */}
+      <section className="relative z-10 pb-28 max-w-5xl mx-auto px-6">
+        <div className="relative border border-hairline rounded-lg px-3 sm:px-16 py-20 bg-surface-1 text-center overflow-hidden">
+          <StarsBackgroundDemo />
+
+          <h2 className="relative z-10 text-display-lg text-ink mb-4">
+            <GrayTitle>Your next interview</GrayTitle>
+            <br />
+            <GoldTitle>starts here</GoldTitle>
+          </h2>
+
+          <p className="relative z-10 text-body-sm text-ink-subtle mb-11">
+            Join thousands of engineers already levelling up on Intervue.
+          </p>
+
+          <div className="relative z-10 flex flex-col sm:flex-row justify-center gap-4">
+            <Link href="/onboarding">
+              <Button className="bg-brand hover:bg-brand-hover text-white rounded-md px-4 py-2 text-button">
+                Get started
+              </Button>
+            </Link>
+
+            <Link href="/explore">
+              <Button variant="secondary" className="rounded-md px-4 py-2 text-button border-hairline">
+                Browse Interviewers →
+              </Button>
+            </Link>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }

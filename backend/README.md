@@ -1,6 +1,4 @@
-# Backend — how to run (start to end)
-
-This guide takes you from nothing running to the API server up on your machine.
+See the root [README.md](../README.md) for full documentation, HLD, LLD, and deployment instructions.
 
 ## What you need
 

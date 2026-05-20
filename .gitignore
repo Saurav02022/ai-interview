@@ -1,1 +1,25 @@
+# OS
 .DS_Store
+.DS_Store?
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Codex / agent run artifacts
+.codex-pet-runs/
+
+# Don't need to send
+.claude/

@@ -1,0 +1,17 @@
+export enum InterviewCategory {
+  FRONTEND = "FRONTEND",
+  BACKEND = "BACKEND",
+  FULLSTACK = "FULLSTACK",
+  DSA = "DSA",
+  SYSTEM_DESIGN = "SYSTEM_DESIGN",
+  BEHAVIORAL = "BEHAVIORAL",
+  DEVOPS = "DEVOPS",
+  MOBILE = "MOBILE",
+}
+
+export enum FeedbackRating {
+  POOR = "POOR",
+  AVERAGE = "AVERAGE",
+  GOOD = "GOOD",
+  EXCELLENT = "EXCELLENT",
+}
