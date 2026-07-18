@@ -74,7 +74,7 @@ backend/app/
     dashboard.py       availability, stats, the withdrawal request (+ Resend email)
     payout.py          admin approval (password compare), payout lookup
     call.py  user.py  ai_questions.py
-  prisma/schema.prisma  the data model — source of truth for every unique/enum constraint
+backend/prisma/schema.prisma  the data model — source of truth for every unique/enum constraint
 ```
 
 If you only read two files, read `backend/app/services/webhook_handler.py` (the whole post-call pipeline and its idempotency) and `backend/app/dependencies.py` (how auth and rate limiting actually work).
@@ -238,7 +238,7 @@ npm run dev                      # http://localhost:3000
 
 Webhooks need a public URL — tunnel with `ngrok http 8000` and set the Stream dashboard webhook to `https://<ngrok>/api/webhooks/stream`.
 
-Backend env: `DATABASE_URL`, `CLERK_SECRET_KEY`, `CLERK_ISSUER`, `NEXT_PUBLIC_STREAM_API_KEY`, `STREAM_SECRET_KEY`, `GEMINI_API_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `ADMIN_PAYOUT_PASSWORD`, `NEXT_PUBLIC_APP_URL`, `CORS_ORIGINS`.
+Backend env: `DATABASE_URL`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_STREAM_API_KEY`, `STREAM_SECRET_KEY`, `GEMINI_API_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`, `ADMIN_PAYOUT_PASSWORD`, `NEXT_PUBLIC_APP_URL`, `CORS_ORIGINS`.
 
 ## Tech stack
 
